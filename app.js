@@ -146,12 +146,12 @@
     return `${mm}-${dd}`;
   }
 
-  // Progress + Streak + 92-Day Visual Tracker
+  // Progress + Streak + Visual Tracker
   function updateProgress() {
     const completedDays = dailySections.filter(s => doneSet.has(s.id)).length;
-    const totalDays = dailySections.length;
-    const pct = totalDays ? Math.round((completedDays / totalDays) * 100) : 0;
-    progressText.textContent = `${completedDays} / ${totalDays} dias concluídos (${pct}%)`;
+    const totalDays = 90;
+    const pct = Math.min(100, Math.round((completedDays / totalDays) * 100));
+    progressText.textContent = `${completedDays} / ${totalDays} dias (${pct}%)`;
     progressFill.style.width = `${pct}%`;
 
     const streak = computeStreak();
@@ -405,7 +405,7 @@
       `DTSTAMP:${y}${m}${d}T080000Z`,
       `DTSTART:${dtStart}`,
       `DTEND:${dtEnd}`,
-      'RRULE:FREQ=DAILY;COUNT=92',
+      'RRULE:FREQ=DAILY;COUNT=90',
       'SUMMARY:3 Meses com São José — Oração e Meditação Diária',
       'DESCRIPTION:Momento diário de oração a São José e meditação do dia.',
       'END:VEVENT',
