@@ -437,23 +437,38 @@ body {
 }
 
 .reader-body {
-  padding: 2.25rem 2.25rem 2rem;
+  padding: 2.5rem 2.75rem 2.25rem;
   font-size: var(--reader-font-size, 1.08rem);
-  line-height: 1.78;
+  line-height: 1.88;
+  letter-spacing: 0.005em;
+  max-width: 68ch;
+  margin: 0 auto;
 }
 
 .reader-body p {
-  margin-bottom: 1.15rem;
+  margin-bottom: 1.45rem;
   text-align: left;
 }
 
 .reader-body p.epigraph {
   border-left: 4px solid var(--border-strong);
   background: var(--bg-soft);
-  padding: 1rem 1.2rem;
+  padding: 1.15rem 1.35rem;
   font-style: italic;
   font-weight: 500;
-  margin-bottom: 1.65rem;
+  line-height: 1.75;
+  margin-bottom: 1.85rem;
+}
+
+.reader-body p.closing-reflection {
+  margin-top: 2rem;
+  margin-bottom: 0.5rem;
+  padding: 1.25rem 1.4rem;
+  border: 2px solid var(--border-strong);
+  background: var(--bg-soft);
+  font-weight: 500;
+  line-height: 1.8;
+  box-shadow: var(--shadow-sm);
 }
 
 .daily-prayer-box {

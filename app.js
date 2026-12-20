@@ -325,8 +325,10 @@
       }
       const p = document.createElement('p');
       p.textContent = b.text;
-      if (sec.dateKey && i === 0 && b.text.length < 360) {
+      if (b.epigraph) {
         p.className = 'epigraph';
+      } else if (b.closing) {
+        p.className = 'closing-reflection';
       } else if (b.bold) {
         p.className = 'subheading';
       }
