@@ -45,8 +45,9 @@
     }
   });
 
-  const sections = DATA.sections;
-  const dailySections = sections.filter(s => s.dateKey);
+  const prayerSec = DATA.sections.find(s => s.id === 'p12' || s.title.toLowerCase().includes('oração a são josé'));
+  const sections = DATA.sections.filter(s => Boolean(s.dateKey));
+  const dailySections = sections;
 
   // State
   let currentIndex = Number(localStorage.getItem(STORAGE_LAST) || 0);
@@ -167,12 +168,10 @@
   // Month cards on Home
   function renderMonthsGrid() {
     const groups = [
-      { key: 'Introdução', num: '00', script: 'Preparação', desc: 'Abertura e oração' },
       { key: 'Dezembro', num: '01', script: '19 a 31', desc: 'Início da jornada' },
       { key: 'Janeiro', num: '02', script: '01 a 31', desc: '31 dias de graça' },
       { key: 'Fevereiro', num: '03', script: '01 a 29', desc: 'Fidelidade diária' },
-      { key: 'Março', num: '04', script: '01 a 19', desc: 'Festa de São José' },
-      { key: 'Apêndice', num: '05', script: 'Notas', desc: 'Sobre o autor' }
+      { key: 'Março', num: '04', script: '01 a 19', desc: 'Festa de São José' }
     ];
     monthsGrid.innerHTML = '';
     groups.forEach(g => {
@@ -219,14 +218,11 @@
     }
     const sec = sections[currentIndex];
     const parts = [sec.title];
-    if (sec.dateKey) {
-      const prayerSec = sections.find(s => s.id === 'p12' || s.title.toLowerCase().includes('oração a são josé'));
-      if (prayerSec) {
-        parts.push('Oração a São José pela minha família.');
-        prayerSec.blocks.forEach(b => { if (b.type === 'p') parts.push(b.text); });
-      }
-      parts.push('Meditação do dia.');
+    if (prayerSec) {
+      parts.push('Oração a São José pela minha família.');
+      prayerSec.blocks.forEach(b => { if (b.type === 'p') parts.push(b.text); });
     }
+    parts.push('Meditação do dia.');
     sec.blocks.forEach(b => { if (b.type === 'p') parts.push(b.text); });
 
     const utter = new SpeechSynthesisUtterance(parts.join(' '));
@@ -271,49 +267,46 @@
     readerBody.innerHTML = '';
 
     // Include "Oração a São José pela minha família" + "Minhas Intenções" before every daily meditation
-    if (sec.dateKey) {
-      const prayerSec = sections.find(s => s.id === 'p12' || s.title.toLowerCase().includes('oração a são josé'));
-      if (prayerSec) {
-        const details = document.createElement('details');
-        details.className = 'daily-prayer-box';
-        details.open = true;
+    if (prayerSec) {
+      const details = document.createElement('details');
+      details.className = 'daily-prayer-box';
+      details.open = true;
 
-        const summary = document.createElement('summary');
-        summary.innerHTML = `<span>✦ Oração a São José pela minha família</span><span class="daily-prayer-toggle">Ocultar / Mostrar</span>`;
-        details.appendChild(summary);
+      const summary = document.createElement('summary');
+      summary.innerHTML = `<span>✦ Oração a São José pela minha família</span><span class="daily-prayer-toggle">Ocultar / Mostrar</span>`;
+      details.appendChild(summary);
 
-        const content = document.createElement('div');
-        content.className = 'daily-prayer-content';
-        prayerSec.blocks.forEach(b => {
-          if (b.type === 'p') {
-            const pp = document.createElement('p');
-            pp.textContent = b.text;
-            content.appendChild(pp);
-          }
-        });
-        details.appendChild(content);
-        readerBody.appendChild(details);
-      }
-
-      // Personal intentions inline card
-      const savedInt = (localStorage.getItem(STORAGE_INTENTIONS) || '').trim();
-      const intBox = document.createElement('div');
-      intBox.className = 'intentions-inline';
-      intBox.innerHTML = `
-        <div class="intentions-inline-head">
-          <span>✎ Minhas Intenções</span>
-          <button type="button" class="link-btn" id="inlineEditIntentions">${savedInt ? 'Editar' : '+ Adicionar'}</button>
-        </div>
-        <div class="intentions-inline-text">${savedInt ? escapeHtml(savedInt) : 'Nenhum pedido anotado ainda. Clique em "+ Adicionar" para registrar suas intenções pessoais.'}</div>
-      `;
-      readerBody.appendChild(intBox);
-      intBox.querySelector('#inlineEditIntentions').addEventListener('click', openIntentionsModal);
-
-      const div = document.createElement('div');
-      div.className = 'meditation-divider';
-      div.textContent = 'Meditação do Dia';
-      readerBody.appendChild(div);
+      const content = document.createElement('div');
+      content.className = 'daily-prayer-content';
+      prayerSec.blocks.forEach(b => {
+        if (b.type === 'p') {
+          const pp = document.createElement('p');
+          pp.textContent = b.text;
+          content.appendChild(pp);
+        }
+      });
+      details.appendChild(content);
+      readerBody.appendChild(details);
     }
+
+    // Personal intentions inline card
+    const savedInt = (localStorage.getItem(STORAGE_INTENTIONS) || '').trim();
+    const intBox = document.createElement('div');
+    intBox.className = 'intentions-inline';
+    intBox.innerHTML = `
+      <div class="intentions-inline-head">
+        <span>✎ Minhas Intenções</span>
+        <button type="button" class="link-btn" id="inlineEditIntentions">${savedInt ? 'Editar' : '+ Adicionar'}</button>
+      </div>
+      <div class="intentions-inline-text">${savedInt ? escapeHtml(savedInt) : 'Nenhum pedido anotado ainda. Clique em "+ Adicionar" para registrar suas intenções pessoais.'}</div>
+    `;
+    readerBody.appendChild(intBox);
+    intBox.querySelector('#inlineEditIntentions').addEventListener('click', openIntentionsModal);
+
+    const div = document.createElement('div');
+    div.className = 'meditation-divider';
+    div.textContent = 'Meditação do Dia';
+    readerBody.appendChild(div);
 
     sec.blocks.forEach((b, i) => {
       if (b.type === 'img') {
@@ -440,7 +433,7 @@
   }
 
   function renderFilterPills() {
-    const groups = ['Todos', 'Introdução', 'Dezembro', 'Janeiro', 'Fevereiro', 'Março', 'Apêndice'];
+    const groups = ['Todos', 'Dezembro', 'Janeiro', 'Fevereiro', 'Março'];
     filterPills.innerHTML = '';
     groups.forEach(g => {
       const btn = document.createElement('button');
@@ -486,7 +479,6 @@
 
   // Prayer Modal
   function populatePrayerModal() {
-    const prayerSec = sections.find(s => s.id === 'p12' || s.title.toLowerCase().includes('oração a são josé'));
     if (!prayerSec) return;
     prayerModalBody.innerHTML = '';
     prayerSec.blocks.forEach(b => {

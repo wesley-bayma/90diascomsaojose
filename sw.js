@@ -1,4 +1,4 @@
-const CACHE_NAME = 'sao-jose-pwa-v5';
+const CACHE_NAME = 'sao-jose-pwa-v6';
 const CORE_ASSETS = [
   './',
   './index.html',
