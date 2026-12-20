@@ -515,6 +515,193 @@ body {
   opacity: 0.8;
 }
 
+/* Intentions Card inside Reader */
+.intentions-inline {
+  border: 1.5px dashed var(--border-strong);
+  background: var(--bg);
+  padding: 0.9rem 1.15rem;
+  margin-bottom: 1.75rem;
+}
+
+.intentions-inline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.intentions-inline-text {
+  white-space: pre-wrap;
+  font-size: 0.92em;
+  line-height: 1.55;
+  opacity: 0.9;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  color: inherit;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Daily Notes / Journal */
+.notes-box {
+  border-top: 2px solid var(--border-strong);
+  padding: 1.35rem 2.25rem;
+  background: var(--bg-soft);
+}
+
+.notes-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.notes-status {
+  opacity: 0.72;
+  font-weight: 400;
+}
+
+.notes-textarea {
+  width: 100%;
+  min-height: 92px;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg-card);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  resize: vertical;
+}
+
+.notes-textarea::placeholder {
+  color: var(--ink-muted);
+}
+
+/* Reader Header Action Row (TTS + Share) */
+.reader-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1.15rem;
+}
+
+.reader-tool-btn {
+  appearance: none;
+  border: 1.5px solid var(--panel-ink);
+  background: transparent;
+  color: var(--panel-ink);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.42rem 0.78rem;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.reader-tool-btn:hover,
+.reader-tool-btn.active {
+  background: var(--panel-ink);
+  color: var(--panel-bg);
+}
+
+/* Streak + 92-Day Visual Tracker */
+.progress-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.85rem;
+}
+
+.streak-badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  padding: 0.3rem 0.65rem;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+}
+
+.tracker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18px, 1fr));
+  gap: 4px;
+  margin-top: 1rem;
+}
+
+.tracker-cell {
+  aspect-ratio: 1;
+  border: 1.5px solid var(--border-strong);
+  background: var(--bg);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.1s ease, background 0.15s ease;
+}
+
+.tracker-cell:hover {
+  transform: scale(1.18);
+  z-index: 2;
+}
+
+.tracker-cell.done {
+  background: var(--border-strong);
+}
+
+.tracker-cell.today {
+  outline: 2px solid var(--border-strong);
+  outline-offset: 1px;
+}
+
+/* Toast Notification */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--panel-bg);
+  color: var(--panel-ink);
+  border: 2px solid var(--panel-ink);
+  padding: 0.65rem 1.2rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
 .reader-body p.subheading {
   font-family: 'Archivo Black', sans-serif;
   font-size: 1.12em;

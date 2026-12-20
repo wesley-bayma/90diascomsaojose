@@ -36,7 +36,8 @@
       </button>
     </div>
     <div class="topbar-right">
-      <button id="btnPrayer" class="icon-btn" title="Oração a São José pela minha família">✦ Oração</button>
+      <button id="btnIntentions" class="icon-btn" title="Minhas Intenções">✎ Intenções</button>
+      <button id="btnPrayer" class="icon-btn hide-sm" title="Oração a São José pela minha família">✦ Oração</button>
       <button id="btnFontDec" class="icon-btn hide-sm" aria-label="Diminuir fonte">A-</button>
       <button id="btnFontInc" class="icon-btn hide-sm" aria-label="Aumentar fonte">A+</button>
       <button id="btnTheme" class="icon-btn primary" aria-label="Alternar tema">◐ Azul</button>
@@ -69,7 +70,7 @@
         </div>
       </div>
 
-      <!-- Progress -->
+      <!-- Progress + Streak + 92-Day Tracker -->
       <div class="progress-strip">
         <div class="progress-head">
           <span class="progress-label">Jornada de Oração</span>
@@ -78,6 +79,11 @@
         <div class="progress-track">
           <div id="progressFill" class="progress-fill"></div>
         </div>
+        <div class="progress-meta-row">
+          <span id="streakBadge" class="streak-badge">Sequência: 0 dias</span>
+          <button id="btnReminder" class="icon-btn">⏰ Lembrete Diário (.ics)</button>
+        </div>
+        <div id="trackerGrid" class="tracker-grid" aria-label="Calendário dos 92 dias"></div>
       </div>
 
       <!-- Quick Month Cards -->
@@ -93,9 +99,22 @@
         </div>
         <h2 id="readerTitle" class="reader-title">19 de dezembro</h2>
         <span id="readerScript" class="reader-script-accent">Em oração pela minha família</span>
+        <div class="reader-tools">
+          <button id="btnTts" class="reader-tool-btn">▶ Ouvir</button>
+          <button id="btnTtsStop" class="reader-tool-btn hidden">■ Parar</button>
+          <button id="btnShare" class="reader-tool-btn">↗ Compartilhar Trecho</button>
+        </div>
       </div>
 
       <div id="readerBody" class="reader-body"></div>
+
+      <div class="notes-box">
+        <div class="notes-head">
+          <span>✎ Anotações do Dia (Diário Espiritual)</span>
+          <span id="notesStatus" class="notes-status">Salvo localmente</span>
+        </div>
+        <textarea id="dayNotes" class="notes-textarea" placeholder="Escreva aqui uma reflexão, pedido ou graça recebida neste dia..."></textarea>
+      </div>
 
       <div class="reader-footer">
         <div class="nav-pair">
@@ -105,6 +124,10 @@
         <button id="btnToggleDone" class="done-btn">○ Marcar como Lido</button>
       </div>
     </article>
+
+    <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1.5px solid var(--border);text-align:center;font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;opacity:0.75;">
+      Edição digital de uso pessoal e sem fins lucrativos • Obra original: 3 Meses com São José — Padre Luís Erlin
+    </footer>
   </main>
 
   <!-- TOC Drawer -->
@@ -131,6 +154,25 @@
       <div id="prayerModalBody" class="modal-body"></div>
     </div>
   </div>
+
+  <!-- Intentions Modal -->
+  <div id="intentionsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="intentionsModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="intentionsModalTitle">Minhas Intenções</h3>
+        <button id="btnCloseIntentions" class="icon-btn" style="color:inherit;border-color:currentColor;">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size:0.9rem;opacity:0.85;">Anote seus pedidos pessoais (família, trabalho, saúde, decisões, projetos). Eles ficarão salvos apenas neste dispositivo e aparecerão antes da meditação diária.</p>
+        <textarea id="intentionsInput" class="notes-textarea" style="min-height:160px;" placeholder="Ex.:&#10;• Pela paz e saúde da minha família&#10;• Pelo meu trabalho e projetos&#10;• Por uma graça especial..."></textarea>
+        <div style="margin-top:0.85rem;display:flex;justify-content:flex-end;">
+          <button id="btnSaveIntentions" class="icon-btn primary">Salvar Intenções</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script src="book-data.js"></script>
   <script src="app.js"></script>
