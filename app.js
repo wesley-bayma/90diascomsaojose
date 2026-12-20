@@ -46,6 +46,12 @@
   });
 
   const prayerSec = DATA.sections.find(s => s.id === 'p12' || s.title.toLowerCase().includes('oração a são josé'));
+  const workPrayerStanzas = [
+    'Glorioso São José, modelo de trabalhador fiel, prudente e dedicado, vós que sustentastes a Sagrada Família com o esforço das vossas mãos e soubestes discernir a vontade de Deus mesmo nas horas de dúvida e silêncio, a vós recorro hoje.',
+    'Apresento-vos a minha vida profissional, os meus talentos, os meus projetos e as minhas incertezas. Peço-vos que me alcanceis de Deus clareza de mente e de coração para enxergar o caminho certo a seguir, coragem para dar os passos necessários e sabedoria para tomar boas decisões.',
+    'Afastai de mim o desânimo, a confusão e o medo de errar. Abri as portas que forem para o meu bem e fechai aquelas que não me conduzem ao meu propósito. Que o meu trabalho seja fonte de sustento digno, realização e serviço aos outros.',
+    'Entrego em vossas mãos os meus planos e o meu futuro [apresentar aqui o seu pedido específico]. Eu confio, amo e espero, assim como vós, meu bom São José. Amém!'
+  ];
   const sections = DATA.sections.filter(s => Boolean(s.dateKey));
   const dailySections = sections;
 
@@ -227,6 +233,8 @@
       parts.push('Oração a São José pela minha família.');
       prayerSec.blocks.forEach(b => { if (b.type === 'p') parts.push(b.text); });
     }
+    parts.push('Oração a São José Operário por direcionamento profissional.');
+    workPrayerStanzas.forEach(t => parts.push(t));
     parts.push('Meditação do dia.');
     sec.blocks.forEach(b => { if (b.type === 'p') parts.push(b.text); });
 
@@ -295,6 +303,25 @@
       details.appendChild(content);
       readerBody.appendChild(details);
     }
+
+    // Second prayer: Oração a São José Operário por Direcionamento Profissional
+    const workDetails = document.createElement('details');
+    workDetails.className = 'daily-prayer-box';
+    workDetails.open = true;
+
+    const workSummary = document.createElement('summary');
+    workSummary.innerHTML = `<span>✦ Oração por Direcionamento Profissional</span><span class="daily-prayer-toggle">Ocultar / Mostrar</span>`;
+    workDetails.appendChild(workSummary);
+
+    const workContent = document.createElement('div');
+    workContent.className = 'daily-prayer-content';
+    workPrayerStanzas.forEach(t => {
+      const pp = document.createElement('p');
+      pp.textContent = t;
+      workContent.appendChild(pp);
+    });
+    workDetails.appendChild(workContent);
+    readerBody.appendChild(workDetails);
 
     // Personal intentions inline card
     const savedInt = (localStorage.getItem(STORAGE_INTENTIONS) || '').trim();
@@ -492,14 +519,29 @@
 
   // Prayer Modal
   function populatePrayerModal() {
-    if (!prayerSec) return;
     prayerModalBody.innerHTML = '';
-    prayerSec.blocks.forEach(b => {
-      if (b.type === 'p') {
-        const p = document.createElement('p');
-        p.textContent = b.text;
-        prayerModalBody.appendChild(p);
-      }
+    if (prayerSec) {
+      const h1 = document.createElement('p');
+      h1.style.fontWeight = '700';
+      h1.textContent = '✦ Oração a São José pela minha família';
+      prayerModalBody.appendChild(h1);
+      prayerSec.blocks.forEach(b => {
+        if (b.type === 'p') {
+          const p = document.createElement('p');
+          p.textContent = b.text;
+          prayerModalBody.appendChild(p);
+        }
+      });
+    }
+    const h2 = document.createElement('p');
+    h2.style.fontWeight = '700';
+    h2.style.marginTop = '1.5rem';
+    h2.textContent = '✦ Oração por Direcionamento Profissional';
+    prayerModalBody.appendChild(h2);
+    workPrayerStanzas.forEach(t => {
+      const p = document.createElement('p');
+      p.textContent = t;
+      prayerModalBody.appendChild(p);
     });
   }
 
