@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="mint">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B248F" />
+  <meta name="description" content="3 Meses com São José: Em oração pela minha família — Padre Luís Erlin. Edição interativa PWA em estética risográfica." />
+  <title>3 Meses com São José — Padre Luís Erlin</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Pinyon+Script&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Micro editorial running header -->
+  <div class="micro-strip" aria-hidden="true">
+    <span>SÃO JOSÉ</span>
+    <span>DEZEMBRO</span>
+    <span>JANEIRO</span>
+    <span>FEVEREIRO</span>
+    <span>MARÇO</span>
+    <span class="hide-sm">EM ORAÇÃO PELA MINHA FAMÍLIA</span>
+    <span class="hide-sm">PADRE LUÍS ERLIN</span>
+  </div>
+
+  <!-- Sticky top bar -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btnMenu" class="icon-btn" aria-label="Abrir sumário">☰ Índice</button>
+      <button id="btnHome" class="brand-btn" aria-label="Voltar para a capa">
+        <span class="brand-title">3 Meses</span>
+        <span class="brand-script">com São José</span>
+      </button>
+    </div>
+    <div class="topbar-right">
+      <button id="btnPrayer" class="icon-btn" title="Oração a São José pela minha família">✦ Oração</button>
+      <button id="btnFontDec" class="icon-btn hide-sm" aria-label="Diminuir fonte">A-</button>
+      <button id="btnFontInc" class="icon-btn hide-sm" aria-label="Aumentar fonte">A+</button>
+      <button id="btnTheme" class="icon-btn primary" aria-label="Alternar tema">◐ Azul</button>
+    </div>
+  </header>
+
+  <main class="app-main">
+    <!-- HOME / COVER VIEW -->
+    <section id="homeView">
+      <div class="hero-spread">
+        <div class="hero-art">
+          <div class="duotone-wrap">
+            <img id="coverImg" src="assets/cover.jpeg" alt="Capa do livro 3 Meses com São José" />
+          </div>
+        </div>
+        <div class="hero-content">
+          <div>
+            <div class="hero-kicker">Devocionário Diário • 19 Dez – 19 Mar</div>
+            <h1 class="hero-title">3 Meses com São José</h1>
+            <span class="hero-script">Em oração pela minha família</span>
+          </div>
+
+          <div class="hero-actions">
+            <button id="btnToday" class="hero-btn">Leitura de Hoje</button>
+            <button id="btnContinue" class="hero-btn secondary">Continuar</button>
+            <button id="btnOpenToc" class="hero-btn secondary">Explorar Dias</button>
+          </div>
+
+          <div class="hero-author">Padre Luís Erlin • Edição PWA Offline</div>
+        </div>
+      </div>
+
+      <!-- Progress -->
+      <div class="progress-strip">
+        <div class="progress-head">
+          <span class="progress-label">Jornada de Oração</span>
+          <span id="progressText" class="progress-count">0 / 92 dias concluídos</span>
+        </div>
+        <div class="progress-track">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <!-- Quick Month Cards -->
+      <div class="months-grid" id="monthsGrid"></div>
+    </section>
+
+    <!-- READER VIEW -->
+    <article id="readerView" class="reader-shell hidden">
+      <div class="reader-header">
+        <div class="reader-meta">
+          <span id="readerGroup">DEZEMBRO</span>
+          <span id="readerCounter">1 / 102</span>
+        </div>
+        <h2 id="readerTitle" class="reader-title">19 de dezembro</h2>
+        <span id="readerScript" class="reader-script-accent">Em oração pela minha família</span>
+      </div>
+
+      <div id="readerBody" class="reader-body"></div>
+
+      <div class="reader-footer">
+        <div class="nav-pair">
+          <button id="btnPrev" class="icon-btn">← Anterior</button>
+          <button id="btnNext" class="icon-btn">Próximo →</button>
+        </div>
+        <button id="btnToggleDone" class="done-btn">○ Marcar como Lido</button>
+      </div>
+    </article>
+  </main>
+
+  <!-- TOC Drawer -->
+  <div id="drawerBackdrop" class="drawer-backdrop"></div>
+  <aside id="tocDrawer" class="drawer" aria-label="Sumário do livro">
+    <div class="drawer-head">
+      <h2>Sumário</h2>
+      <button id="btnCloseDrawer" class="icon-btn" style="color:inherit;border-color:currentColor;">✕</button>
+    </div>
+    <div class="drawer-controls">
+      <input id="tocSearch" class="search-input" type="search" placeholder="Buscar dia ou capítulo..." />
+      <div id="filterPills" class="filter-pills"></div>
+    </div>
+    <div id="tocList" class="toc-list"></div>
+  </aside>
+
+  <!-- Daily Prayer Modal -->
+  <div id="prayerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="prayerModalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="prayerModalTitle">Oração a São José pela minha família</h3>
+        <button id="btnClosePrayer" class="icon-btn" style="color:inherit;border-color:currentColor;">✕</button>
+      </div>
+      <div id="prayerModalBody" class="modal-body"></div>
+    </div>
+  </div>
+
+  <script src="book-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

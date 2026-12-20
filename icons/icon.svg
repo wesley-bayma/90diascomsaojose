@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#0B248F"/>
+  <rect x="28" y="28" width="456" height="456" fill="none" stroke="#D4EBD0" stroke-width="14"/>
+  <text x="256" y="210" text-anchor="middle" fill="#D4EBD0" font-family="Arial Black, sans-serif" font-size="140" font-weight="900">3M</text>
+  <text x="256" y="310" text-anchor="middle" fill="#D4EBD0" font-family="Georgia, serif" font-style="italic" font-size="68">São José</text>
+  <text x="256" y="405" text-anchor="middle" fill="#D4EBD0" font-family="monospace" font-size="26" letter-spacing="6">19 DEZ – 19 MAR</text>
+</svg>
