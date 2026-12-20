@@ -79,27 +79,29 @@
           <div class="hero-actions">
             <button id="btnToday" class="hero-btn">Leitura de Hoje</button>
             <button id="btnContinue" class="hero-btn secondary">Continuar</button>
-            <button id="btnOpenToc" class="hero-btn secondary">Explorar Dias</button>
           </div>
 
           <div class="hero-author">Padre Luís Erlin • Edição PWA Offline</div>
         </div>
       </div>
 
-      <!-- Progress + Streak + 92-Day Tracker -->
+      <!-- Compact Progress -->
       <div class="progress-strip">
         <div class="progress-head">
           <span class="progress-label">Jornada de Oração</span>
-          <span id="progressText" class="progress-count">0 / 92 dias concluídos</span>
+          <span id="progressText" class="progress-count">0 / 92 dias</span>
         </div>
         <div class="progress-track">
           <div id="progressFill" class="progress-fill"></div>
         </div>
         <div class="progress-meta-row">
           <span id="streakBadge" class="streak-badge">Sequência: 0 dias</span>
-          <button id="btnReminder" class="icon-btn">⏰ Lembrete Diário (.ics)</button>
+          <button id="btnReminder" class="link-btn">⏰ Lembrete (.ics)</button>
         </div>
-        <div id="trackerGrid" class="tracker-grid" aria-label="Calendário dos 92 dias"></div>
+        <details class="tracker-details">
+          <summary>Ver calendário visual dos dias</summary>
+          <div id="trackerGrid" class="tracker-grid" aria-label="Calendário dos dias"></div>
+        </details>
       </div>
 
       <!-- Quick Month Cards -->
@@ -140,6 +142,14 @@
         <button id="btnToggleDone" class="done-btn">○ Marcar como Lido</button>
       </div>
     </article>
+
+    <!-- Sticky Bottom Navigation Bar for Reader -->
+    <nav id="readerBottomBar" class="reader-bottom-bar hidden" aria-label="Navegação rápida">
+      <button id="barPrev" class="bar-btn" aria-label="Dia anterior">←</button>
+      <button id="barDone" class="bar-btn bar-done">○ Concluir</button>
+      <button id="barToc" class="bar-btn">☰ Dias</button>
+      <button id="barNext" class="bar-btn" aria-label="Próximo dia">→</button>
+    </nav>
 
     <footer style="margin-top:2.5rem;padding-top:1rem;border-top:1.5px solid var(--border);text-align:center;font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.06em;text-transform:uppercase;opacity:0.75;">
       Edição digital de uso pessoal e sem fins lucrativos • Obra original: 3 Meses com São José — Padre Luís Erlin

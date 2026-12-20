@@ -71,6 +71,11 @@
   const btnPrev = document.getElementById('btnPrev');
   const btnNext = document.getElementById('btnNext');
   const btnToggleDone = document.getElementById('btnToggleDone');
+  const readerBottomBar = document.getElementById('readerBottomBar');
+  const barPrev = document.getElementById('barPrev');
+  const barNext = document.getElementById('barNext');
+  const barDone = document.getElementById('barDone');
+  const barToc = document.getElementById('barToc');
   const progressText = document.getElementById('progressText');
   const progressFill = document.getElementById('progressFill');
   const streakBadge = document.getElementById('streakBadge');
@@ -244,6 +249,7 @@
     stopTts();
     homeView.classList.remove('hidden');
     readerView.classList.add('hidden');
+    readerBottomBar.classList.add('hidden');
     window.scrollTo({ top: 0, behavior: 'smooth' });
     updateProgress();
   }
@@ -258,6 +264,7 @@
 
     homeView.classList.add('hidden');
     readerView.classList.remove('hidden');
+    readerBottomBar.classList.remove('hidden');
 
     readerGroup.textContent = sec.group.toUpperCase();
     readerCounter.textContent = `${index + 1} / ${sections.length}`;
@@ -332,6 +339,8 @@
 
     btnPrev.disabled = index === 0;
     btnNext.disabled = index === sections.length - 1;
+    barPrev.disabled = index === 0;
+    barNext.disabled = index === sections.length - 1;
     updateDoneButton();
     renderToc();
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -346,6 +355,8 @@
     const isDone = doneSet.has(sec.id);
     btnToggleDone.classList.toggle('is-done', isDone);
     btnToggleDone.textContent = isDone ? '✓ Dia Concluído' : '○ Marcar como Lido';
+    barDone.classList.toggle('is-done', isDone);
+    barDone.textContent = isDone ? '✓ Concluído' : '○ Concluir';
   }
 
   function findTodayIndex() {
@@ -492,7 +503,7 @@
 
   // Event Listeners
   document.getElementById('btnMenu').addEventListener('click', openDrawer);
-  document.getElementById('btnOpenToc').addEventListener('click', openDrawer);
+  barToc.addEventListener('click', openDrawer);
   document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
   drawerBackdrop.addEventListener('click', closeDrawer);
   tocSearch.addEventListener('input', renderToc);
@@ -504,6 +515,25 @@
 
   btnPrev.addEventListener('click', () => openSection(currentIndex - 1));
   btnNext.addEventListener('click', () => openSection(currentIndex + 1));
+  barPrev.addEventListener('click', () => openSection(currentIndex - 1));
+  barNext.addEventListener('click', () => openSection(currentIndex + 1));
+  barDone.addEventListener('click', () => btnToggleDone.click());
+
+  // Touch swipe navigation in reader
+  let touchStartX = 0;
+  let touchStartY = 0;
+  readerView.addEventListener('touchstart', e => {
+    touchStartX = e.changedTouches[0].screenX;
+    touchStartY = e.changedTouches[0].screenY;
+  }, { passive: true });
+  readerView.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].screenX - touchStartX;
+    const dy = e.changedTouches[0].screenY - touchStartY;
+    if (Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+      if (dx < 0 && currentIndex < sections.length - 1) openSection(currentIndex + 1);
+      if (dx > 0 && currentIndex > 0) openSection(currentIndex - 1);
+    }
+  }, { passive: true });
   btnTts.addEventListener('click', toggleTts);
   btnTtsStop.addEventListener('click', stopTts);
   btnShare.addEventListener('click', shareCurrentQuote);
