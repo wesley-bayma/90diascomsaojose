@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
   <meta name="theme-color" content="#0B248F" />
   <meta name="description" content="3 Meses com São José: Em oração pela minha família — Padre Luís Erlin. Edição interativa PWA em estética risográfica." />
   <title>3 Meses com São José — Padre Luís Erlin</title>
@@ -15,6 +16,21 @@
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Access Gate -->
+  <div id="authGate" class="auth-gate" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="auth-card">
+      <div class="auth-kicker">Acesso Privado • Uso Pessoal</div>
+      <h1 id="authTitle" class="auth-title">3 Meses com São José</h1>
+      <span class="auth-script">Em oração pela minha família</span>
+      <form id="authForm" class="auth-form">
+        <input id="authInput" class="auth-input" type="password" placeholder="Digite a senha de acesso..." autocomplete="current-password" required />
+        <button type="submit" class="hero-btn" style="width:100%;">Entrar</button>
+      </form>
+      <p id="authError" class="auth-error hidden">Senha incorreta. Tente novamente.</p>
+      <div class="auth-foot">Edição digital sem fins lucrativos</div>
+    </div>
+  </div>
+
   <!-- Micro editorial running header -->
   <div class="micro-strip" aria-hidden="true">
     <span>SÃO JOSÉ</span>

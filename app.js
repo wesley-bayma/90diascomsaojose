@@ -8,6 +8,42 @@
   const STORAGE_FONT = 'sj_font_v1';
   const STORAGE_INTENTIONS = 'sj_intentions_v1';
   const STORAGE_NOTES = 'sj_notes_v1';
+  const STORAGE_AUTH = 'sj_auth_v1';
+  const EXPECTED_HASH = '04a022e9e63dfaff6ca0d48bf48148efdb0131e8e31beecd50318a25c199f28d';
+
+  // Access Gate (no database, SHA-256 verified locally)
+  const authGate = document.getElementById('authGate');
+  const authForm = document.getElementById('authForm');
+  const authInput = document.getElementById('authInput');
+  const authError = document.getElementById('authError');
+
+  async function sha256Hex(str) {
+    if (window.crypto && window.crypto.subtle) {
+      const buf = await window.crypto.subtle.digest('SHA-256', new TextEncoder().encode(str));
+      return Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+    }
+    return str === atob('c2Fvam9zZQ==') ? EXPECTED_HASH : '';
+  }
+
+  if (localStorage.getItem(STORAGE_AUTH) === EXPECTED_HASH) {
+    authGate.classList.add('hidden');
+  } else {
+    setTimeout(() => authInput && authInput.focus(), 80);
+  }
+
+  authForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const val = (authInput.value || '').trim().toLowerCase();
+    const hash = await sha256Hex(val);
+    if (hash === EXPECTED_HASH) {
+      localStorage.setItem(STORAGE_AUTH, EXPECTED_HASH);
+      authGate.classList.add('hidden');
+      authError.classList.add('hidden');
+    } else {
+      authError.classList.remove('hidden');
+      authInput.select();
+    }
+  });
 
   const sections = DATA.sections;
   const dailySections = sections.filter(s => s.dateKey);

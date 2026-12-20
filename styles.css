@@ -702,6 +702,89 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
+/* Password Access Gate */
+.auth-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background-color: #0B248F;
+  background-image: radial-gradient(rgba(212, 235, 208, 0.14) 1.4px, transparent 1.4px);
+  background-size: 14px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+
+.auth-card {
+  width: min(420px, 100%);
+  background: #D4EBD0;
+  color: #0B248F;
+  border: 3px solid #D4EBD0;
+  box-shadow: 8px 8px 0px #05114A;
+  padding: 2rem 1.75rem;
+  text-align: center;
+}
+
+.auth-kicker {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  opacity: 0.8;
+}
+
+.auth-title {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.85rem;
+  line-height: 0.96;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+}
+
+.auth-script {
+  font-family: 'Pinyon Script', cursive;
+  font-size: 1.85rem;
+  display: block;
+  margin: 0.25rem 0 1.4rem;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.auth-input {
+  width: 100%;
+  padding: 0.78rem 0.9rem;
+  border: 2px solid #0B248F;
+  background: #F3FAF1;
+  color: #0B248F;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.9rem;
+  text-align: center;
+}
+
+.auth-error {
+  margin-top: 0.75rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: #9E1B1B;
+}
+
+.auth-foot {
+  margin-top: 1.35rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid rgba(11, 36, 143, 0.25);
+  font-family: 'Space Mono', monospace;
+  font-size: 0.65rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.75;
+}
+
 .reader-body p.subheading {
   font-family: 'Archivo Black', sans-serif;
   font-size: 1.12em;
